@@ -1,0 +1,1 @@
+{"name":"klein-canada","version":"2.6.0","private":true,"dependencies":{"web-push":"^3.6.7"},"scripts":{"keys":"web-push generate-vapid-keys"}}

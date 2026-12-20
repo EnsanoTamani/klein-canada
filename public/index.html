@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head><link rel="manifest" href="manifest.json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Klein Canada – Speisekarte &amp; Reservierung</title>
+<style>
+:root{
+  --red:#9d1d2c; --red-dark:#65101b; --red-soft:#bf3a48; --gold:#d8b06a;
+  --paper:#faf3e8; --paper-2:#f1e5d3; --ink:#3f241d; --wood:#764834; --sea:#365569; --sea-dark:#243844;
+  --shadow:0 18px 45px rgba(69,26,22,.15);
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff8ef 0%,#f7ecde 100%)}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 4.5%;background:linear-gradient(180deg,var(--red-dark),#7c1a27);color:#fff5e9;border-bottom:4px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.brand{display:flex;align-items:center;gap:12px;font-family:Georgia,serif;font-size:1.45rem;font-weight:700}
+.brand-badge{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#f3ddb6 0%, #c7424f 38%, #7a1220 100%);border:2px solid rgba(255,255,255,.28)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{padding:.62rem .88rem;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:.94rem}
+nav a:hover{background:rgba(255,255,255,.18)}
+.hero{position:relative;overflow:hidden;padding:42px 4.5% 36px;color:#fff;background:linear-gradient(115deg, rgba(92,16,24,.90), rgba(92,16,24,.72) 44%, rgba(92,16,24,.30) 64%, rgba(92,16,24,.18) 100%), url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat}
+.hero-grid{display:grid;grid-template-columns:1.15fr .9fr;gap:24px;max-width:1200px;margin:0 auto}
+.hero-card{background:rgba(59,21,25,.42);backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+.hero h1{font-family:Georgia,serif;font-size:clamp(3rem,6vw,5.5rem);line-height:.95;margin:.3rem 0 .8rem}
+.eyebrow{display:inline-block;padding:.35rem .75rem;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.82rem;color:#ffe3b4}
+.hero-sub{font-family:Georgia,serif;font-size:clamp(1.35rem,2.6vw,2rem);color:#ffe9c1;margin:0 0 .7rem}
+.hero p{max-width:700px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.9rem 1.15rem;border-radius:16px;font-weight:700}
+.btn.primary{background:linear-gradient(180deg,#d14d5a,#8d1927);color:white}
+.btn.light{background:linear-gradient(180deg,#f7e6c7,#deb777);color:#53311f}
+.hero-badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-top:18px}
+.hero-badges div{padding:14px;border-radius:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14)}
+.hero-badges b{display:block;color:#fff4d7;margin-bottom:4px}
+.reserve-card{background:rgba(255,250,242,.92);color:var(--ink);border-radius:28px;padding:24px;box-shadow:var(--shadow);border:1px solid rgba(117,69,49,.10)}
+.reserve-card h2{font-family:Georgia,serif;color:var(--red-dark);font-size:2rem;margin:.2rem 0 1rem}
+.reserve-card .mini{font-size:.95rem;color:#6e4a3d}
+form{display:grid;gap:10px}
+label{font-weight:700;font-size:.95rem}
+input,textarea,select{width:100%;padding:.82rem .9rem;border:1px solid rgba(119,72,52,.22);border-radius:15px;font:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}
+button{border:none;cursor:pointer;font:inherit;background:linear-gradient(180deg,var(--red-soft),var(--red-dark));color:#fff;padding:.92rem 1rem;border-radius:16px;font-weight:700;box-shadow:0 8px 18px rgba(101,16,27,.2)}
+.status{font-weight:700;min-height:1.2em}
+main{max-width:1200px;margin:0 auto;padding:24px 4.5% 60px}
+.section{margin:22px 0;padding:28px;border-radius:30px;background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:var(--shadow);border:1px solid rgba(125,72,55,.10)}
+.section.dark{background:linear-gradient(135deg,var(--sea-dark),var(--sea),#43697c);color:#fff4e8}
+.section.dark h2,.section.dark h3{color:#ffe4b4}
+.section h2{font-family:Georgia,serif;color:var(--red-dark);font-size:clamp(2rem,4vw,3rem);margin:.2rem 0 .8rem}
+.section-intro{max-width:830px;color:#70493d}
+.dark .section-intro{color:#ecddcf}
+.divider{display:flex;align-items:center;gap:12px;justify-content:center;margin:22px 0;color:#8f2130;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.86rem}
+.divider::before,.divider::after{content:'';height:2px;flex:1;background:linear-gradient(90deg,transparent,#c79c59,transparent)}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.info-card{padding:18px;border-radius:22px;background:rgba(157,29,44,.06);border:1px solid rgba(157,29,44,.10)}
+.info-card .icon{font-size:1.5rem;display:block;margin-bottom:.4rem}
+
+
+
+.menu-top-note{display:flex;flex-wrap:wrap;gap:10px;margin-top:1rem}
+.note-chip{padding:.6rem .85rem;border-radius:999px;background:rgba(157,29,44,.10);color:var(--red-dark);font-weight:700;font-size:.92rem}
+.menu-block{margin:18px 0;padding:20px;border-radius:24px;background:rgba(255,255,255,.52);border:1px solid rgba(125,72,55,.10)}
+.menu-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.menu-head h3{margin:0;font-family:Georgia,serif;color:var(--red-dark);font-size:1.6rem}
+.menu-icon{font-size:1.35rem}
+.menu-list{display:grid;gap:10px}
+.menu-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px dashed rgba(126,78,62,.22)}
+.menu-item:last-child{border-bottom:none}
+.menu-item h4{margin:0 0 .2rem;font-size:1rem;color:#472921}
+.menu-item strong{white-space:nowrap;color:var(--sea-dark)}
+.ship-band{margin-top:18px;padding:18px 20px;border-radius:22px;background:linear-gradient(90deg,rgba(36,56,68,.08),rgba(157,29,44,.10));display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.ship-band div{padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.55)}
+.ship-feature{font-size:1.1rem;font-weight:700;color:var(--sea-dark)}
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.placeholder{min-height:180px;border-radius:24px;padding:20px;background:linear-gradient(135deg, rgba(157,29,44,.16), rgba(54,85,105,.16)), repeating-linear-gradient(90deg, rgba(120,69,49,.12), rgba(120,69,49,.12) 12px, rgba(255,255,255,.12) 12px, rgba(255,255,255,.12) 24px);display:grid;place-items:center;text-align:center;color:#6f4b3f;font-weight:700}
+.review-list{display:grid;gap:14px;margin-top:14px}
+.review{padding:18px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid rgba(125,72,55,.10)}
+.reply{margin-top:10px;margin-left:18px;padding:12px 14px;border-radius:16px;background:rgba(54,85,105,.10);border-left:4px solid var(--sea)}
+.contact-grid{display:grid;grid-template-columns:1fr .9fr;gap:18px}
+.contact-card{padding:20px;border-radius:24px;background:rgba(255,255,255,.55);border:1px solid rgba(125,72,55,.10)}
+.hours{display:grid;gap:8px;margin-top:12px}
+.hours div{padding:10px 12px;border-radius:14px;background:rgba(157,29,44,.06)}
+footer{text-align:center;padding:36px 16px 50px;background:linear-gradient(180deg,var(--red-dark),#48121a);color:#fff4e7;border-top:4px solid var(--gold)}
+footer small{color:#ecd8c5}
+@media (max-width:900px){.hero-grid,.gallery-grid,.contact-grid{grid-template-columns:1fr}}
+@media (max-width:760px){header{padding:12px 4vw} nav a{font-size:.88rem} .section{padding:22px 16px} .hero{padding:28px 4vw 24px} .hero-card,.reserve-card{padding:20px}}
+
+[hidden]{display:none!important} nav a[aria-current="page"]{background:#fff1dc;color:#65101b;border-color:#fff1dc} main:empty{display:none} body{min-height:100vh} nav a:focus-visible{outline:2px solid white;outline-offset:3px}
+#reservieren{scroll-margin-top:155px;}
+:root{--red:#c5162e;--red-dark:#781022;--red-soft:#d71932;--gold:#e5bc7b;--sea:#263e51;--sea-dark:#182d3e}
+body{background:repeating-linear-gradient(90deg,rgba(115,66,34,.05) 0 1px,transparent 1px 110px),linear-gradient(180deg,#f8e9d4,#e8d0ae)}
+header{background:linear-gradient(120deg,#8b1023,#c5162e 55%,#8b1023)}
+.brand-badge{background:#fff5e3;border-color:#e5bc7b}.brand-leaf{width:36px;height:36px}
+.canada-page{padding:0 24px 28px;border:2px solid #a87b44;background:linear-gradient(135deg,#fff8eb,#f0dec1);overflow:hidden}
+.nautical-banner{display:grid;grid-template-columns:74px 1fr 84px;gap:18px;align-items:center;margin:0 -24px 25px;padding:24px;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 24px),linear-gradient(115deg,#751021,#c5162e 55%,#8b1023);border-bottom:7px double #e5bc7b;color:#f5d399;position:relative}
+.nautical-banner .divider{color:#ffe1b0!important;margin:0 0 6px;justify-content:flex-start;letter-spacing:.08em}.nautical-banner .divider:before,.nautical-banner .divider:after{display:none}.nautical-banner h2{color:#fff7e7;margin:0;text-shadow:0 2px 2px #4c0a18;font-size:clamp(1.7rem,4vw,2.9rem)}
+.maple-mark,.nautical-mark{width:100%;filter:drop-shadow(0 3px 2px #3a081666)}.nautical-mark{color:#e5bc7b}
+.menu-block,.contact-card,.review,.placeholder{border:1px solid #c9a570;border-radius:12px;box-shadow:0 5px 12px #44250f0b}.menu-block{background:#fffaf0}.menu-head{border-bottom:3px double #b88d55;padding-bottom:10px}.menu-item strong{color:#8b1023;white-space:normal;text-align:right}.placeholder{background:repeating-linear-gradient(90deg,#f3e0c3 0 39px,#e6cca7 39px 41px);border:5px double #a77a4b}.reply{border-left-color:#a51b2c;background:#f4e3cc}
+@media(max-width:600px){.canada-page{padding:0 14px 20px}.nautical-banner{margin:0 -14px 18px;padding:17px 12px;grid-template-columns:40px 1fr 48px;gap:8px}.nautical-banner .divider{font-size:.65rem}.menu-item{grid-template-columns:minmax(0,1fr) auto}.menu-item strong{max-width:100px}.hero-actions{margin-top:12px}}
+[hidden]{display:none!important}.kc-row{padding:16px;margin:12px 0;border:1px solid #d8b06a;border-radius:16px;background:#fff9ef;color:#3f241d}.kc-row.new{border-left:7px solid #bd172d}.kc-row button{margin:5px 5px 0 0;padding:8px 12px}.kc-row a{text-decoration:underline}#kcPrivate label{display:block;margin:10px 0} .admin-link{font-size:.78rem!important;opacity:.85} [hidden]{display:none!important}</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#start"><span class="brand-badge"><svg aria-hidden="true" class="brand-leaf" viewbox="0 0 100 100"><path d="M50 5 57 23 68 17 65 36 83 29 79 42 94 44 73 60 77 69 54 65 52 92 48 92 46 65 23 69 27 60 6 44 21 42 17 29 35 36 32 17 43 23Z" fill="#d71932" stroke="#f5d399" stroke-width="1.5"></path></svg></span><span>Klein Canada · Bad Kreuznach</span></a>
+<nav>
+<a href="#start">Start</a>
+
+<a href="#speisekarte">Speisekarte</a>
+<a href="#team">Team &amp; Küche</a>
+<a href="#gastbuch">Gästebuch</a>
+<a href="#kontakt">Kontakt</a>
+<a href="#betreiber" class="admin-link">Admin</a></nav>
+</header>
+<section class="hero" id="start">
+<div class="hero-grid">
+<div class="hero-card">
+<span class="eyebrow">Deutsche Gemütlichkeit · Kanadisches Flair</span>
+<h1>Klein<br/>Canada</h1>
+<p class="hero-sub">Traditionelle deutsche Küche und herzliche Gastlichkeit.</p>
+<p>Willkommen in der Nahetalhalle Klein Canada. Genießen Sie herzhafte Speisen und gemütliche Stunden bei uns in Bad Kreuznach.</p>
+<div class="hero-actions">
+
+<a class="btn light" href="#speisekarte">Zur Speisekarte</a>
+</div>
+</div>
+<aside class="reserve-card" id="reservieren">
+<h2>Reservieren</h2>
+<p class="mini">Wir freuen uns auf Ihren Besuch. Eine Reservierung ist erst nach Rückmeldung verbindlich.</p>
+<form id="reserveForm">
+<div>
+<label for="name">Name</label>
+<input id="name" name="name" required=""/>
+</div>
+<div>
+<label for="telefon">Telefon</label>
+<input id="telefon" name="telefon" required="" type="tel"/>
+</div>
+<div>
+<label for="datum">Datum</label>
+<input id="datum" name="datum" required="" type="date"/>
+</div>
+<div>
+<label for="zeit">Uhrzeit</label>
+<input id="zeit" name="zeit" required="" type="time"/>
+</div>
+<div>
+<label for="personen">Personen</label>
+<input id="personen" max="30" min="1" name="personen" required="" type="number" value="2"/>
+</div>
+<div>
+<label for="nachricht">Nachricht</label>
+<textarea id="nachricht" name="nachricht" placeholder="z. B. Tisch am Fenster"></textarea>
+</div>
+<button type="submit">Reservierung anfragen</button>
+<p aria-live="polite" class="status" id="reserveStatus"></p>
+</form>
+</aside>
+</div>
+</section>
+<main>
+<section class="section canada-page" id="speisekarte"><div class="nautical-banner"><svg aria-hidden="true" class="maple-mark" viewbox="0 0 100 100"><path d="M50 5 57 23 68 17 65 36 83 29 79 42 94 44 73 60 77 69 54 65 52 92 48 92 46 65 23 69 27 60 6 44 21 42 17 29 35 36 32 17 43 23Z" fill="#d71932" stroke="#f5d399" stroke-width="1.5"></path></svg><div class="banner-copy"><div class="divider">Speisekarte Klein Canada</div><h2>Komplette Speisekarte</h2></div><svg aria-hidden="true" class="nautical-mark" viewbox="0 0 100 100"><circle cx="50" cy="18" fill="none" r="8" stroke="currentColor" stroke-width="5"></circle><path d="M50 26V83M34 38H66M17 57Q20 83 50 87Q80 83 83 57M9 65L17 50 29 61M71 61 83 50 91 65" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path></svg></div>
+
+
+<p class="section-intro">Entdecken Sie unsere Speisen. Bei Fragen zu Allergenen und Unverträglichkeiten sprechen Sie uns gerne an. Preise und Verfügbarkeit bitte vorab erfragen.</p>
+<section class="menu-block" id="vorspeisen">
+<div class="menu-head"><h3>Vorspeisen</h3><span class="menu-icon">🍁</span></div>
+<div class="menu-list">
+<article class="menu-item"><div><h4>Champion Toast mit Hollandaise überbacken</h4></div><strong>8,90 €</strong></article>
+<article class="menu-item"><div><h4>Tomaten Mozzarella mit Knoblauchbaguette</h4></div><strong>10,70 €</strong></article>
+<article class="menu-item"><div><h4>Krabbencocktail mit Toast (auf Vorbestellung)</h4></div><strong>13,90 €</strong></article>
+<article class="menu-item"><div><h4>Matjes Hausfrauenart mit Salzkartoffeln</h4></div><strong>14,90 €</strong></article>
+<article class="menu-item"><div><h4>Bayrischer Wurstsalat (nur im Sommer)</h4></div><strong>9,20 €</strong></article>
+<article class="menu-item"><div><h4>Schweizer Wurstsalat (nur im Sommer)</h4></div><strong>10,30 €</strong></article>
+<article class="menu-item"><div><h4>Warm geräucherte Forelle mit Kartoffelsalat (auf Vorbestellung)</h4></div><strong>14,60 €</strong></article>
+</div>
+</section>
+<section class="menu-block" id="suppen">
+<div class="menu-head"><h3>Suppen</h3><span class="menu-icon">🍁</span></div>
+<div class="menu-list">
+<article class="menu-item"><div><h4>Kaltschale des Tages</h4></div><strong>6,90 €</strong></article>
+<article class="menu-item"><div><h4>Rinderkraftbrühe mit Pfannenkuchen und Gemüsestreifen</h4></div><strong>7,90 €</strong></article>
+<article class="menu-item"><div><h4>Kartoffelcremesuppe wie bei Oma</h4></div><strong>8,70 €</strong></article>
+<article class="menu-item"><div><h4>Tomatencreme mit Currysahne</h4></div><strong>8,20 €</strong></article>
+<article class="menu-item"><div><h4>Gulaschsuppe mit Brot</h4></div><strong>9,90 €</strong></article>
+<article class="menu-item"><div><h4>Fischsuppe mit Pernod (auf Vorbestellung)</h4></div><strong>14,50 €</strong></article>
+<article class="menu-item"><div><h4>Kanadischer Feuerteufel (Hühnchen, Garnelen, Gemüse, Kokosmilch, Paprikapaste, Zitronengras)</h4></div><strong>15,70 €</strong></article>
+</div>
+</section>
+<section class="menu-block" id="salate">
+<div class="menu-head"><h3>Salate</h3><span class="menu-icon">🍁</span></div>
+<div class="menu-list">
+<article class="menu-item"><div><h4>Kleiner Salat</h4></div><strong>5,90 €</strong></article>
+<article class="menu-item"><div><h4>Großer Salat</h4></div><strong>7,90 €</strong></article>
+<article class="menu-item"><div><h4>Panzanella Italienischer Salat (Gurken, Tomaten, Croutons, Mozzarella, Ei)</h4></div><strong>15,60 €</strong></article>
+<article class="menu-item"><div><h4>Salatteller mit Camembert, gebacken</h4></div><strong>12,70 €</strong></article>
+<article class="menu-item"><div><h4>Salatteller mit Fetakäse und Oliven</h4></div><strong>13,80 €</strong></article>
+<article class="menu-item"><div><h4>Salatteller mit geräuchertem Lachs</h4></div><strong>14,90 €</strong></article>
+<article class="menu-item"><div><h4>Salatteller mit Pute in Cornflakes</h4></div><strong>15,80 €</strong></article>
+<article class="menu-item"><div><h4>Gnocchi mit Garnelen, Babytomaten und Gemüse</h4></div><strong>14,30 €</strong></article>
+<article class="menu-item"><div><h4>Spaghetti scharf mit Putenstreifen, Gemüse, Kaiserschoten, Ingwer, Zitronengras</h4></div><strong>15,70 €</strong></article>
+<article class="menu-item"><div><h4>Spaghetti mit Meeresfrüchten, Lachs, Garnelen, Gemüse, Pernod</h4></div><strong>21,40 €</strong></article>
+</div>
+</section>
+<section class="menu-block" id="hauptspeisen">
+<div class="menu-head"><h3>Hauptspeisen</h3><span class="menu-icon">🍁</span></div>
+<div class="menu-list">
+<article class="menu-item"><div><h4>Currywurst mit Pommes</h4></div><strong>9,90 €</strong></article>
+<article class="menu-item"><div><h4>Cordon Bleu mit Pommes</h4></div><strong>16,80 €</strong></article>
+<article class="menu-item"><div><h4>Schweinelendchen mit Champignons und Spätzle</h4></div><strong>17,30 €</strong></article>
+<article class="menu-item"><div><h4>Holzfällersteak (vom Schweinehals) mit Bratkartoffeln, Speckbohnen und Röstzwiebeln</h4></div><strong>17,90 €</strong></article>
+<article class="menu-item"><div><h4>Putengeschnetzeltes mit Champignon und Spätzle</h4></div><strong>17,30 €</strong></article>
+<article class="menu-item"><div><h4>Putensteak in Paprika-Sahne-Soße mit Spätzle</h4></div><strong>18,40 €</strong></article>
+<article class="menu-item"><div><h4>Rumpsteak mit Kräuterbutter und Bratkartoffeln</h4></div><strong>24,90 €</strong></article>
+<article class="menu-item"><div><h4>Käsespätzle mit Lauchzwiebel und Röstzwiebeln</h4></div><strong>11,90 €</strong></article>
+<article class="menu-item"><div><h4>Gemüseplatte mit Pernod, Butter, Knoblauch, gebratenem Gemüse, Kartoffeln und Spiegelei</h4></div><strong>14,80 €</strong></article>
+<article class="menu-item"><div><h4>Risotto mit Pilzen (Weißwein, Sahne, Käse)</h4></div><strong>14,90 €</strong></article>
+<article class="menu-item"><div><h4>Risotto mit Meeresfrüchten (Weißwein, Sahne, Kaviar)</h4></div><strong>19,70 €</strong></article>
+</div>
+</section>
+<section class="menu-block" id="schnitzelkarte">
+<div class="menu-head"><h3>Schnitzelkarte</h3><span class="menu-icon">🍁</span></div>
+<div class="menu-list">
+<article class="menu-item"><div><h4>Schnitzel nach Wiener Art (vom Schwein) mit Pommes</h4></div><strong>14,30 €</strong></article>
+<article class="menu-item"><div><h4>Wiener Schnitzel (vom Kalb) mit Pommes</h4></div><strong>19,80 €</strong></article>
+</div>
+</section>
+<section class="menu-block" id="spezialitaeten-und-fisch">
+<div class="menu-head"><h3>Spezialitäten &amp; Fisch</h3><span class="menu-icon">🍁</span></div>
+<div class="menu-list">
+<article class="menu-item"><div><h4>Rinderfilet auf Pilzen, Kroketten, Hollandaise, Pfeffercognacsauce</h4></div><strong>46,90 €</strong></article>
+<article class="menu-item"><div><h4>Fischpaella für zwei Personen (auf Vorbestellung)</h4></div><strong>55,60 €</strong></article>
+<article class="menu-item"><div><h4>Halber Hummer überbacken, Bouillonkartoffeln und frittierter Sellerie (auf Vorbestellung)</h4></div><strong>43,40 €</strong></article>
+</div>
+</section>
+<section class="menu-block" id="beilagen,-extras-und-soßen">
+<div class="menu-head"><h3>Beilagen, Extras &amp; Soßen</h3><span class="menu-icon">🍁</span></div>
+<div class="menu-list">
+<article class="menu-item"><div><h4>Beilage: Pommes, Bratkartoffeln, Kroketten, Spätzle, Nudeln oder Käsespätzle</h4></div><strong>3,90 €</strong></article>
+<article class="menu-item"><div><h4>Extra Zwiebeln</h4></div><strong>1,90 €</strong></article>
+<article class="menu-item"><div><h4>Extra Pilze</h4></div><strong>2,90 €</strong></article>
+<article class="menu-item"><div><h4>Extra Kräuterbutter</h4></div><strong>0,90 €</strong></article>
+<article class="menu-item"><div><h4>Brot / Toast</h4></div><strong>0,80 €</strong></article>
+<article class="menu-item"><div><h4>Soßen: Hollandaise, Pfeffercognacsauce, Zigeunersauce, Knoblauchsauce, Champignonsauce, Zwiebelsauce, Bratensauce, Jägersauce</h4></div><strong>3,30 €</strong></article>
+</div>
+</section>
+<section class="menu-block" id="dessert">
+<div class="menu-head"><h3>Dessert</h3><span class="menu-icon">🍁</span></div>
+<div class="menu-list">
+<article class="menu-item"><div><h4>Kaiserschmarrn mit Rosinen, Mandeln, Alkohol und Apfelmus</h4></div><strong>9,90 €</strong></article>
+<article class="menu-item"><div><h4>Eis mit heißen Himbeeren</h4></div><strong>7,80 €</strong></article>
+<article class="menu-item"><div><h4>Softeis Vanille/Schokolade</h4></div><strong>2,70 €</strong></article>
+<article class="menu-item"><div><h4>Tiramisu Creme</h4></div><strong>5,80 €</strong></article>
+<article class="menu-item"><div><h4>Mouse Schokolade</h4></div><strong>6,10 €</strong></article>
+<article class="menu-item"><div><h4>Creme Brúlée</h4></div><strong>6,70 €</strong></article>
+<article class="menu-item"><div><h4>Dessertvariation</h4></div><strong>14,30 €</strong></article>
+</div>
+</section>
+<section class="menu-block" id="kleiner-hunger">
+<div class="menu-head"><h3>Kleiner Hunger</h3><span class="menu-icon">🍁</span></div>
+<div class="menu-list">
+<article class="menu-item"><div><h4>Strammer Max (Brot/Toast, gekochter Schinken, Käse, Spiegelei)</h4></div><strong>8,60 €</strong></article>
+<article class="menu-item"><div><h4>Champignon Toast (Toast, Champignon, Speck, Sahne, Kräuter, Hollandaise)</h4></div><strong>8,10 €</strong></article>
+<article class="menu-item"><div><h4>Pfannekuchen mit Presselbbeeren</h4></div><strong>5,60 €</strong></article>
+<article class="menu-item"><div><h4>Pfannekuchen mit Spinat, Fetakäse, Tomate</h4></div><strong>7,30 €</strong></article>
+<article class="menu-item"><div><h4>Pfannkuchen mit Äpfel</h4></div><strong>5,90 €</strong></article>
+</div>
+</section>
+<section class="menu-block" id="fruehstueck">
+<div class="menu-head"><h3>Frühstück</h3><span class="menu-icon">🍁</span></div>
+<div class="menu-list">
+<article class="menu-item"><div><h4>Im Moment mit Vorbestellung · 9:30–10:30 Uhr, letzte Annahme 10:15 Uhr</h4></div><strong></strong></article>
+<article class="menu-item"><div><h4>Ein Heißgetränk 0,2 l · Saft 0,1 l (Orange/Tomate) · 0,1 l Sekt · 3 Nürnberger Rostbratwürste · Rühr- oder Spiegelei · 4 halbe Semmeln mit Belag nach Wahl · Marmelade, Honig, Wurst, Käse, Schinken, Lachs, Quark</h4></div><strong>10,70 €</strong></article>
+<article class="menu-item"><div><h4>Jede weitere Zutat, Getränk sowie Speisen</h4></div><strong>Normaler Speisekartenpreis</strong></article>
+</div>
+</section>
+<section class="menu-block" id="kaffee-und-kuchen">
+<div class="menu-head"><h3>Kaffee &amp; Kuchen</h3><span class="menu-icon">🍁</span></div>
+<div class="menu-list">
+<article class="menu-item"><div><h4>Kaffee &amp; Kuchen laut Aushang / auf Anfrage</h4></div><strong>Preis auf Anfrage</strong></article>
+<article class="menu-item"><div><h4>Getränke laut Aushang / auf Anfrage</h4></div><strong>Preis auf Anfrage</strong></article>
+</div>
+</section>
+</section>
+<section class="section canada-page" id="team"><div class="nautical-banner"><svg aria-hidden="true" class="maple-mark" viewbox="0 0 100 100"><path d="M50 5 57 23 68 17 65 36 83 29 79 42 94 44 73 60 77 69 54 65 52 92 48 92 46 65 23 69 27 60 6 44 21 42 17 29 35 36 32 17 43 23Z" fill="#d71932" stroke="#f5d399" stroke-width="1.5"></path></svg><div class="banner-copy"><div class="divider" style="color:#ffd9a0">Das Herz der Gaststätte</div><h2>Das Team und die Küche</h2></div><svg aria-hidden="true" class="nautical-mark" viewbox="0 0 100 100"><circle cx="50" cy="50" fill="none" r="29" stroke="currentColor" stroke-width="8"></circle><circle cx="50" cy="50" fill="currentColor" r="8"></circle><path d="M50 6V50" stroke="currentColor" stroke-linecap="round" stroke-width="5" transform="rotate(0 50 50)"></path><path d="M50 6V50" stroke="currentColor" stroke-linecap="round" stroke-width="5" transform="rotate(45 50 50)"></path><path d="M50 6V50" stroke="currentColor" stroke-linecap="round" stroke-width="5" transform="rotate(90 50 50)"></path><path d="M50 6V50" stroke="currentColor" stroke-linecap="round" stroke-width="5" transform="rotate(135 50 50)"></path><path d="M50 6V50" stroke="currentColor" stroke-linecap="round" stroke-width="5" transform="rotate(180 50 50)"></path><path d="M50 6V50" stroke="currentColor" stroke-linecap="round" stroke-width="5" transform="rotate(225 50 50)"></path><path d="M50 6V50" stroke="currentColor" stroke-linecap="round" stroke-width="5" transform="rotate(270 50 50)"></path><path d="M50 6V50" stroke="currentColor" stroke-linecap="round" stroke-width="5" transform="rotate(315 50 50)"></path></svg></div>
+
+
+<p class="section-intro">Das Team und die Küche sind das Herz unserer Gaststätte. Mit Freude und Leidenschaft möchten wir Ihnen einen schönen Aufenthalt bereiten.</p>
+<div class="gallery-grid">
+<div class="placeholder">Unser Team – Foto folgt</div>
+<div class="placeholder">Unsere Küche – Foto folgt</div>
+</div>
+</section>
+<section class="section canada-page" id="gastbuch"><div class="nautical-banner"><svg aria-hidden="true" class="maple-mark" viewbox="0 0 100 100"><path d="M50 5 57 23 68 17 65 36 83 29 79 42 94 44 73 60 77 69 54 65 52 92 48 92 46 65 23 69 27 60 6 44 21 42 17 29 35 36 32 17 43 23Z" fill="#d71932" stroke="#f5d399" stroke-width="1.5"></path></svg><div class="banner-copy"><div class="divider">Gästebuch</div><h2>Gästebuch mit Antwortfunktion</h2></div><svg aria-hidden="true" class="nautical-mark" viewbox="0 0 100 100"><path d="M12 69H90L76 85H28Z" fill="currentColor"></path><path d="M49 10V67M53 15 83 62H53ZM45 23 19 62H45Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"></path><path d="M8 92Q18 86 28 92T48 92T68 92T88 92" fill="none" stroke="currentColor" stroke-width="3"></path></svg></div>
+
+
+<p class="section-intro">Hier ist Platz für Grüße und Erinnerungen an Ihren Besuch.</p>
+<form id="guestForm"><label>Name<input maxlength="60" name="name" required=""/></label><label>Bewertung<select name="stars"><option>★★★★★</option><option>★★★★</option><option>★★★</option><option>★★</option><option>★</option></select></label><label>Ihr Eintrag<textarea maxlength="1000" name="text" required=""></textarea></label><button>Eintrag speichern (lokal)</button></form><div class="review-list" id="reviews"></div>
+</section>
+<section class="section canada-page" id="kontakt"><div class="nautical-banner"><svg aria-hidden="true" class="maple-mark" viewbox="0 0 100 100"><path d="M50 5 57 23 68 17 65 36 83 29 79 42 94 44 73 60 77 69 54 65 52 92 48 92 46 65 23 69 27 60 6 44 21 42 17 29 35 36 32 17 43 23Z" fill="#d71932" stroke="#f5d399" stroke-width="1.5"></path></svg><div class="banner-copy"><div class="divider">Kontakt &amp; Öffnungszeiten</div><h2>Nahetalhalle Klein Canada</h2></div><svg aria-hidden="true" class="nautical-mark" viewbox="0 0 100 100"><circle cx="50" cy="50" fill="none" r="37" stroke="currentColor" stroke-width="3"></circle><circle cx="50" cy="50" fill="none" r="30" stroke="currentColor" stroke-width="1"></circle><path d="M50 8 58 42 92 50 58 58 50 92 42 58 8 50 42 42Z" fill="currentColor"></path><path d="M50 15 50 50 43 43Z M50 85 50 50 57 57Z" fill="#f5d399"></path></svg></div>
+
+
+<div class="contact-grid">
+<div class="contact-card">
+<h3>Adresse &amp; Kontakt</h3>
+<p><strong>Rheinpfalzstraße 2</strong><br/>55545 Bad Kreuznach</p>
+<p><strong>Telefon:</strong> 0671 / 92083220<br/><strong>E-Mail:</strong> [email protected]</p>
+<p>Feiern, Familienfeste, Catering und Reservierungen sind laut öffentlicher Website möglich.</p>
+</div>
+<div class="contact-card">
+<h3>Öffnungszeiten</h3>
+<div class="hours">
+<div><strong>Montag – Dienstag:</strong> 10:00–14:00 Uhr und 17:00–22:00 Uhr</div>
+<div><strong>Mittwoch:</strong> 10:00–14:00 Uhr · abends auf Anfrage</div>
+<div><strong>Donnerstag:</strong> 10:00–14:00 Uhr und 17:00–22:00 Uhr</div>
+<div><strong>Freitag:</strong> 17:00–22:00 Uhr</div>
+<div><strong>Samstag:</strong> 17:00–22:00 Uhr</div>
+<div><strong>Sonntag:</strong> 10:00–14:00 Uhr und 17:00–22:00 Uhr</div>
+<div><strong>Warme Küche:</strong> bis 22:00 Uhr · letzte Essensannahme 21:45 Uhr</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section canada-page" id="betreiber"><div class="nautical-banner"><div class="banner-copy"><h2>⚓ Reservierungseingang</h2></div></div><p>Geschützter Zugang für die Gaststätte. Anmeldung bleibt auf diesem Gerät bis zu 90 Tage gültig. Push bleibt auch nach dem Abmelden aktiv, bis es ausdrücklich deaktiviert wird.</p><form id="kcLogin"><label>Admin-Passwort<input id="kcToken" type="password" autocomplete="current-password" required></label><button>Einloggen</button></form><p id="kcStatus" role="status"></p><div id="kcPrivate" hidden><div class="hero-actions"><button id="kcOn">Handy verbinden</button><button id="kcOff">Push deaktivieren</button><button id="kcTest">Testnachricht</button><button id="kcList">Aktualisieren</button><button id="kcLogout">Abmelden</button></div><p id="kcCount"></p><label>Zeitraum<select id="kcPeriod"><option value="all">Alle Termine</option><option value="day">Tag</option><option value="week">7 Tage ab Datum</option><option value="month">Monat</option></select></label><label>Kalenderdatum<input type="date" id="kcDate"></label><label>Status<select id="kcFilter"><option value="active">Aktive Reservierungen</option><option value="new">Neu</option><option value="read">Gelesen</option><option value="confirmed">Bestätigt</option><option value="declined">Abgelehnt</option><option value="archived">Archiv</option><option value="all">Alle</option></select></label><div id="kcInbox"></div></div></section></main>
+<footer><strong>Klein Canada 🍁</strong><br/>Deutsche Gemütlichkeit · Kanadisches Flair<br/><small>Reservierungsanfragen sind erst nach Rückmeldung verbindlich.</small></footer>
+<script>
+const reviewsKey='kc_onepage_reviews';
+function getReviews(){try{return JSON.parse(localStorage.getItem(reviewsKey+'_v22')||'[]')}catch{return []}}
+function storeReviews(a){localStorage.setItem(reviewsKey+'_v22',JSON.stringify(a))}
+function escapeText(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderReviews(){const data=getReviews();document.getElementById('reviews').innerHTML=data.length?data.map((r,i)=>`<article class="review"><strong>${escapeText(r.name)}</strong> · ${escapeText(r.stars)}<p>${escapeText(r.text)}</p>${(r.replies||[]).map(a=>`<div class="reply"><strong>${escapeText(a.name)}</strong><p>${escapeText(a.text)}</p></div>`).join('')}<details><summary>Antworten</summary><form data-reply="${i}"><label>Name<input name="name" required maxlength="60"></label><label>Antwort<textarea name="text" required maxlength="1000"></textarea></label><button>Antwort speichern</button></form></details></article>`).join(''):'Noch keine Einträge.'}
+document.getElementById('guestForm').onsubmit=e=>{e.preventDefault();const a=getReviews();a.push({...Object.fromEntries(new FormData(e.target)),replies:[]});storeReviews(a);e.target.reset();renderReviews()};
+document.getElementById('reviews').onsubmit=e=>{e.preventDefault();const a=getReviews(),r=a[Number(e.target.dataset.reply)];if(!r)return;r.replies.push(Object.fromEntries(new FormData(e.target)));storeReviews(a);renderReviews()};
+renderReviews();
+</script>
+<script>(()=>{const home=document.getElementById('start'), main=document.querySelector('main'), sections=[...main.querySelectorAll(':scope > section')], links=[...document.querySelectorAll('header nav a')];const ids=['start','reservieren',...sections.map(s=>s.id)];function show(){let id=decodeURIComponent(location.hash.slice(1))||'start';if(!ids.includes(id))id='start';const isHome=id==='start'||id==='reservieren';home.hidden=!isHome;main.hidden=isHome;sections.forEach(s=>s.hidden=s.id!==id);links.forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0);if(id==='reservieren'){requestAnimationFrame(()=>document.getElementById('reservieren').scrollIntoView({block:'start'}));}}document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1)))return;e.preventDefault();if(location.hash===a.hash)show();else location.hash=a.hash;});window.addEventListener('hashchange',show);show();})();</script><script src="online.js"></script></body>
+</html>
